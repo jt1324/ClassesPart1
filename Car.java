@@ -30,12 +30,41 @@ public class Car {
         return convertible;
     }
 
+    public void setMake(String brand) {
+        if (brand == null) brand = "Unknown";
+        String lowerCaseBrand = brand.toLowerCase();
+        switch (lowerCaseBrand) {
+            case "volvo", "porsche", "mercedes" -> this.brand = brand;
+            default -> {
+                this.brand = "Unsupported";
+            }
+        }
+        
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+    public void setYear(int year) {
+        this.year = year;
+    }
+    public void setDoors(int doors) {
+        this.doors = doors;
+    }
+    public void setColor(String color) {
+        this.color = color;
+    }
+    public void setConvertible(boolean convertible) {
+        this.convertible = convertible;
+    }
+
     public void describeCar() {
-        System.out.println("Brand: " + brand);
-        System.out.println("Model: " + model);
-        System.out.println("Year: " + year);
-        System.out.println("Doors: " + doors);
-        System.out.println("Color: " + color);
-        System.out.println("Convertible: " + convertible);
+        System.out.print("Brand: " + brand);
+        System.out.print(" Model: " + model);
+        System.out.print(" Year: " + year);
+        System.out.print(" Doors: " + doors);
+        System.out.print(" Color: " + color);
+        System.out.print(" Convertible: " + convertible);
+        System.out.println();
     }
 }
